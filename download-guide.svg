@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1080" viewBox="0 0 1000 1080" role="img" aria-labelledby="title description">
+  <title id="title">QuantamNetPro Android APK installation guide</title>
+  <desc id="description">Four steps: download the APK, open it from Downloads, allow installs for the chosen source only, then install and turn the permission off. Keep Play Protect on and stop if Android reports a harmful app.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#101826" />
+      <stop offset="1" stop-color="#090b10" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#31e4d4" />
+      <stop offset="1" stop-color="#46b9ff" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#9db7d0" stroke-opacity=".045" />
+    </pattern>
+  </defs>
+  <rect width="1000" height="1080" fill="url(#background)" />
+  <rect width="1000" height="1080" fill="url(#grid)" />
+  <path d="M0 0H1000V8H0Z" fill="url(#accent)" />
+
+  <text x="48" y="67" fill="#55dcec" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">QUANTAMNETPRO  /  ANDROID GUIDE</text>
+  <text x="48" y="126" fill="#f1f5f9" font-family="Arial,sans-serif" font-size="40" font-weight="700">Download. Install. Stay protected.</text>
+  <text x="50" y="158" fill="#9ba8b9" font-family="Arial,sans-serif" font-size="18">Follow these four steps to install the official APK on Android.</text>
+
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(40 190)">
+      <rect width="445" height="330" rx="8" fill="#111824" stroke="#27394b" />
+      <text x="24" y="39" fill="#55dcec" font-size="15" font-weight="700" letter-spacing="2">STEP 01</text>
+      <text x="24" y="75" fill="#f1f5f9" font-size="27" font-weight="700">Download the APK</text>
+      <rect x="24" y="99" width="397" height="120" rx="6" fill="#0a1019" stroke="#24374a" />
+      <circle cx="55" cy="139" r="17" fill="#133d4a" />
+      <path d="M55 128v20m0 0 8-8m-8 8-8-8M47 155h16" fill="none" stroke="#56dceb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="84" y="136" fill="#eaf2fa" font-size="16" font-weight="700">QuantamNetPro.apk</text>
+      <text x="84" y="160" fill="#8293a8" font-size="14">Official Android package</text>
+      <rect x="84" y="178" width="300" height="5" rx="2.5" fill="#243345" />
+      <rect x="84" y="178" width="248" height="5" rx="2.5" fill="#31d8d0" />
+      <text x="24" y="255" fill="#bbc7d5" font-size="17">Tap <tspan fill="#60e2ef" font-weight="700">Download app</tspan> and wait until it finishes.</text>
+      <text x="24" y="285" fill="#8192a6" font-size="15">Use the official QuantamNetPro page.</text>
+    </g>
+
+    <g transform="translate(515 190)">
+      <rect width="445" height="330" rx="8" fill="#111824" stroke="#27394b" />
+      <text x="24" y="39" fill="#55dcec" font-size="15" font-weight="700" letter-spacing="2">STEP 02</text>
+      <text x="24" y="75" fill="#f1f5f9" font-size="27" font-weight="700">Open the downloaded file</text>
+      <rect x="24" y="99" width="397" height="120" rx="6" fill="#0a1019" stroke="#24374a" />
+      <path d="M43 123h30l11 12h82v62H43z" fill="#142b3c" stroke="#2b5366" />
+      <path d="M54 149h97M54 165h76M54 181h60" stroke="#56728a" stroke-width="4" stroke-linecap="round" />
+      <rect x="204" y="118" width="190" height="81" rx="5" fill="#121d2b" stroke="#2d4357" />
+      <rect x="217" y="132" width="24" height="30" rx="3" fill="#153d48" />
+      <path d="M223 140h12m-12 6h12m-12 6h8" stroke="#55dcec" stroke-width="2" />
+      <text x="251" y="143" fill="#eaf2fa" font-size="13" font-weight="700">QuantamNetPro.apk</text>
+      <text x="251" y="164" fill="#8293a8" font-size="12">Downloads</text>
+      <text x="24" y="255" fill="#bbc7d5" font-size="17">Tap the download notice, or open</text>
+      <text x="24" y="282" fill="#bbc7d5" font-size="17"><tspan fill="#60e2ef" font-weight="700">Files &gt; Downloads</tspan> and select the APK.</text>
+    </g>
+
+    <g transform="translate(40 545)">
+      <rect width="445" height="330" rx="8" fill="#111824" stroke="#27394b" />
+      <text x="24" y="39" fill="#55dcec" font-size="15" font-weight="700" letter-spacing="2">STEP 03</text>
+      <text x="24" y="75" fill="#f1f5f9" font-size="27" font-weight="700">Allow this source only</text>
+      <rect x="24" y="99" width="397" height="120" rx="6" fill="#0a1019" stroke="#24374a" />
+      <rect x="41" y="113" width="363" height="91" rx="5" fill="#121d2b" stroke="#2d4357" />
+      <text x="58" y="141" fill="#eaf2fa" font-size="15" font-weight="700">Allow from this source</text>
+      <text x="58" y="165" fill="#8293a8" font-size="13">Only for the browser you used</text>
+      <rect x="337" y="129" width="48" height="26" rx="13" fill="#146b74" />
+      <circle cx="371" cy="142" r="9" fill="#64f0df" />
+      <path d="M58 184h220" stroke="#263648" stroke-width="2" />
+      <text x="24" y="255" fill="#bbc7d5" font-size="17">If asked, choose <tspan fill="#60e2ef" font-weight="700">Settings</tspan>, allow it,</text>
+      <text x="24" y="282" fill="#bbc7d5" font-size="17">then return to the installer.</text>
+    </g>
+
+    <g transform="translate(515 545)">
+      <rect width="445" height="330" rx="8" fill="#111824" stroke="#27394b" />
+      <text x="24" y="39" fill="#55dcec" font-size="15" font-weight="700" letter-spacing="2">STEP 04</text>
+      <text x="24" y="75" fill="#f1f5f9" font-size="27" font-weight="700">Install, then turn access off</text>
+      <rect x="24" y="99" width="397" height="120" rx="6" fill="#0a1019" stroke="#24374a" />
+      <rect x="76" y="111" width="293" height="96" rx="6" fill="#152131" stroke="#35475a" />
+      <circle cx="222" cy="139" r="15" fill="#123e48" />
+      <path d="M222 130v18m-9-9h18" stroke="#53e1e9" stroke-width="3" stroke-linecap="round" />
+      <text x="222" y="171" fill="#eaf2fa" font-size="14" font-weight="700" text-anchor="middle">Install this app?</text>
+      <rect x="260" y="182" width="91" height="17" rx="3" fill="#26c8cb" />
+      <text x="305" y="195" fill="#07151d" font-size="10" font-weight="700" text-anchor="middle">INSTALL</text>
+      <text x="24" y="255" fill="#bbc7d5" font-size="17">Tap <tspan fill="#60e2ef" font-weight="700">Install</tspan>, then switch off the</text>
+      <text x="24" y="282" fill="#bbc7d5" font-size="17">same source permission in Settings.</text>
+    </g>
+  </g>
+
+  <rect x="40" y="912" width="920" height="116" rx="7" fill="#211b13" stroke="#8a682b" />
+  <circle cx="76" cy="970" r="17" fill="#503d1d" stroke="#d7a84c" />
+  <text x="76" y="976" fill="#ffd17a" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle">!</text>
+  <text x="108" y="955" fill="#ffd17a" font-family="Arial,sans-serif" font-size="17" font-weight="700">SECURITY CHECK</text>
+  <text x="108" y="982" fill="#d5d0c7" font-family="Arial,sans-serif" font-size="15">Keep Play Protect on. If Android says the app is harmful or blocks it, stop and verify the APK.</text>
+  <text x="108" y="1007" fill="#d5d0c7" font-family="Arial,sans-serif" font-size="15">Never disable protection or bypass a harmful-app warning.</text>
+</svg>
