@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <div class="ambient ambient-a"></div>
@@ -178,12 +178,37 @@
     </section>
   </main>
 
+  <dialog class="image-viewer" id="imageViewer" aria-label="Installation screenshot viewer">
+    <div class="image-viewer-shell">
+      <header class="viewer-toolbar">
+        <div class="viewer-title-group">
+          <span class="viewer-eyebrow">INSTALLATION GUIDE</span>
+          <strong id="viewerTitle">Screenshot</strong>
+        </div>
+        <div class="viewer-toolbar-actions">
+          <button type="button" class="viewer-button viewer-previous" id="viewerPrevious" aria-label="Previous screenshot" title="Previous screenshot">‹</button>
+          <span class="viewer-counter" id="viewerCounter">1 / 12</span>
+          <button type="button" class="viewer-button viewer-next" id="viewerNext" aria-label="Next screenshot" title="Next screenshot">›</button>
+          <span class="viewer-divider" aria-hidden="true"></span>
+          <button type="button" class="viewer-button" id="viewerZoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" class="viewer-button viewer-zoom-level" id="viewerZoomReset" aria-label="Reset zoom" title="Reset zoom">100%</button>
+          <button type="button" class="viewer-button" id="viewerZoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" class="viewer-button viewer-close" id="viewerClose" aria-label="Close image viewer" title="Close">×</button>
+        </div>
+      </header>
+      <div class="viewer-stage" id="viewerStage" aria-label="Zoomable screenshot">
+        <img id="viewerImage" alt="" draggable="false" />
+      </div>
+      <p class="viewer-hint">Scroll or pinch to zoom · Drag to move · Press Esc to close</p>
+    </div>
+  </dialog>
+
   <footer>
     <a class="brand footer-brand" href="https://www.quantamnetpro.com/"><img class="brand-logo" src="https://www.quantamnetpro.com/images/official-icon.png" alt="" /><span>QUANTAMNET<span>PRO</span></span></a>
     <p>© 2026 QuantamNetPro · <a href="https://www.quantamnetpro.com/">quantamnetpro.com</a></p>
   </footer>
 
   <div class="toast" id="toast" role="status">Download started</div>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
