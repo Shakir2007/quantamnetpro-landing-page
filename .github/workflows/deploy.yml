@@ -1,0 +1,65 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build site and detect APK
+        run: |
+          python - <<'PY'
+          import json
+          import shutil
+          from pathlib import Path
+
+          root = Path.cwd()
+          apks = sorted(path for path in root.iterdir() if path.is_file() and path.suffix.lower() == ".apk")
+          if len(apks) != 1:
+              raise SystemExit(f"Expected exactly one APK in the repository root; found {len(apks)}.")
+
+          output = root / "_site"
+          if output.exists():
+              shutil.rmtree(output)
+          output.mkdir()
+
+          for name in ("index.html", "styles.css", "script.js"):
+              shutil.copy2(root / name, output / name)
+          shutil.copytree(root / "assets", output / "assets")
+          shutil.copy2(apks[0], output / apks[0].name)
+          (output / "apk-manifest.json").write_text(
+              json.dumps({"name": apks[0].name}) + "\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

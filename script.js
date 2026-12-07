@@ -1,7 +1,37 @@
 const downloadButton = document.getElementById("downloadButton");
 const toast = document.getElementById("toast");
+const apkFilenameGuide = document.getElementById("apkFilenameGuide");
+let apkConfigurationReady = false;
 
-downloadButton.addEventListener("click", () => {
+const configureApkDownload = async () => {
+  try {
+    const response = await fetch("./apk-manifest.json", { cache: "no-store" });
+    if (!response.ok) return;
+
+    const manifest = await response.json();
+    if (typeof manifest.name !== "string" || !/^[^/\\]+\.apk$/i.test(manifest.name)) return;
+
+    downloadButton.href = encodeURIComponent(manifest.name);
+    downloadButton.download = manifest.name;
+    downloadButton.setAttribute("aria-label", `Download ${manifest.name}`);
+    if (apkFilenameGuide) apkFilenameGuide.textContent = manifest.name;
+  } catch {
+  } finally {
+    apkConfigurationReady = true;
+  }
+};
+
+configureApkDownload();
+
+downloadButton.addEventListener("click", (event) => {
+  if (!apkConfigurationReady) {
+    event.preventDefault();
+    toast.textContent = "Checking the APK file...";
+    toast.classList.add("show");
+    window.setTimeout(() => toast.classList.remove("show"), 2600);
+    return;
+  }
+
   toast.textContent = "Download started";
   toast.classList.add("show");
   window.setTimeout(() => toast.classList.remove("show"), 2600);
@@ -55,6 +85,31 @@ if (viewer && viewerImage && viewerStage && guideLinks.length) {
   let dragStart = null;
   let pinchStartDistance = 0;
   let pinchStartZoom = 1;
+  const viewerStateKey = "quantamnetpro-install-viewer-v1";
+  let stateSaveScheduled = false;
+
+  const persistViewerState = () => {
+    try {
+      sessionStorage.setItem(viewerStateKey, JSON.stringify({
+        open: viewer.open,
+        index: activeIndex,
+        zoom,
+        offsetX,
+        offsetY,
+        scrollY: window.scrollY,
+      }));
+    } catch {
+    }
+  };
+
+  const scheduleViewerStateSave = () => {
+    if (stateSaveScheduled) return;
+    stateSaveScheduled = true;
+    requestAnimationFrame(() => {
+      stateSaveScheduled = false;
+      persistViewerState();
+    });
+  };
 
   const updateTransform = () => {
     viewerImage.style.setProperty("--viewer-scale", zoom);
@@ -62,6 +117,7 @@ if (viewer && viewerImage && viewerStage && guideLinks.length) {
     viewerImage.style.setProperty("--viewer-y", `${offsetY}px`);
     viewerZoomReset.textContent = `${Math.round(zoom * 100)}%`;
     viewerStage.classList.toggle("is-zoomed", zoom > 1);
+    scheduleViewerStateSave();
   };
 
   const setZoom = (value) => {
@@ -89,7 +145,8 @@ if (viewer && viewerImage && viewerStage && guideLinks.length) {
     showImage(index);
     viewer.showModal();
     document.body.classList.add("viewer-open");
-    viewerClose.focus();
+    persistViewerState();
+    viewerClose.focus({ preventScroll: true });
   };
 
   const closeViewer = () => {
@@ -119,7 +176,11 @@ if (viewer && viewerImage && viewerStage && guideLinks.length) {
     activePointers.clear();
     dragStart = null;
     setZoom(1);
+    persistViewerState();
   });
+
+  window.addEventListener("scroll", scheduleViewerStateSave, { passive: true });
+  window.addEventListener("pagehide", persistViewerState);
 
   viewer.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
@@ -194,4 +255,27 @@ if (viewer && viewerImage && viewerStage && guideLinks.length) {
 
   viewerStage.addEventListener("pointerup", finishPointer);
   viewerStage.addEventListener("pointercancel", finishPointer);
+
+  let savedViewerState = null;
+  try {
+    savedViewerState = JSON.parse(sessionStorage.getItem(viewerStateKey) || "null");
+  } catch {
+  }
+
+  if (savedViewerState) {
+    requestAnimationFrame(() => {
+      if (Number.isFinite(savedViewerState.scrollY)) window.scrollTo(0, savedViewerState.scrollY);
+      if (!savedViewerState.open || !Number.isInteger(savedViewerState.index)) return;
+
+      showImage(savedViewerState.index);
+      viewer.showModal();
+      document.body.classList.add("viewer-open");
+      setZoom(savedViewerState.zoom);
+      offsetX = Number.isFinite(savedViewerState.offsetX) ? savedViewerState.offsetX : 0;
+      offsetY = Number.isFinite(savedViewerState.offsetY) ? savedViewerState.offsetY : 0;
+      updateTransform();
+      persistViewerState();
+      viewerClose.focus({ preventScroll: true });
+    });
+  }
 }
