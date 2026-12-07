@@ -6,7 +6,7 @@ let apkConfigurationReady = false;
 const scrollToTopImmediately = () => {
   const previousBehavior = document.documentElement.style.scrollBehavior;
   document.documentElement.style.scrollBehavior = "auto";
-  window.scrollTo(0, 0);
+  window.scrollTo({ left: 0, top: 0, behavior: "instant" });
   document.documentElement.style.scrollBehavior = previousBehavior;
 };
 
