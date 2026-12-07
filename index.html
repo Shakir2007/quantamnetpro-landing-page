@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <div class="ambient ambient-a"></div>
@@ -90,9 +90,9 @@
     <section class="features" id="features">
       <div class="section-kicker">NETWORK INTELLIGENCE, ON THE GO</div>
       <div class="feature-grid">
-        <article class="feature-card"><span class="feature-number">01 / SPEED</span><div class="feature-icon">↯</div><h2>Measure your connection</h2><p>See download and upload throughput from your current network.</p></article>
-        <article class="feature-card"><span class="feature-number">02 / LATENCY</span><div class="feature-icon">⌁</div><h2>Know your response time</h2><p>Check ping and jitter to understand how responsive your connection feels.</p></article>
-        <article class="feature-card"><span class="feature-number">03 / QUALITY</span><div class="feature-icon">◈</div><h2>Check bufferbloat</h2><p>Get a clearer view of latency changes when your connection is under load.</p></article>
+        <article class="feature-card"><div class="feature-topline"><span class="feature-number">01 / SPEED</span><span class="feature-icon" aria-hidden="true">↯</span></div><h2>Measure your connection</h2><p>See download and upload throughput from your current network.</p></article>
+        <article class="feature-card"><div class="feature-topline"><span class="feature-number">02 / LATENCY</span><span class="feature-icon" aria-hidden="true">⌁</span></div><h2>Know your response time</h2><p>Check ping and jitter to understand how responsive your connection feels.</p></article>
+        <article class="feature-card"><div class="feature-topline"><span class="feature-number">03 / QUALITY</span><span class="feature-icon" aria-hidden="true">◈</span></div><h2>Check bufferbloat</h2><p>Get a clearer view of latency changes when your connection is under load.</p></article>
       </div>
     </section>
 
@@ -102,13 +102,11 @@
         <h2>Get connected.<br /><span>Get the full picture.</span></h2>
         <a class="guide-link" href="#download-guide">View full download guide <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="steps">
-        <div class="step"><span>1</span><div><strong>Download the APK</strong><small>Get the official Android package</small></div></div>
-        <div class="step-line"></div>
-        <div class="step"><span>2</span><div><strong>Install the app</strong><small>Confirm Android's install prompt</small></div></div>
-        <div class="step-line"></div>
-        <div class="step"><span>3</span><div><strong>Run a test</strong><small>Check speed and connection quality</small></div></div>
-      </div>
+      <ol class="steps">
+        <li class="step"><span>1</span><div><strong>Download the APK</strong><small>Get the official Android package</small></div></li>
+        <li class="step"><span>2</span><div><strong>Install the app</strong><small>Confirm Android's install prompt</small></div></li>
+        <li class="step"><span>3</span><div><strong>Run a test</strong><small>Check speed and connection quality</small></div></li>
+      </ol>
     </section>
 
     <section class="download-guide" id="download-guide" aria-labelledby="guide-title">
