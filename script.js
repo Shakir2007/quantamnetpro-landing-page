@@ -3,6 +3,13 @@ const toast = document.getElementById("toast");
 const apkFilenameGuide = document.getElementById("apkFilenameGuide");
 let apkConfigurationReady = false;
 
+const scrollToTopImmediately = () => {
+  const previousBehavior = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = "auto";
+  window.scrollTo(0, 0);
+  document.documentElement.style.scrollBehavior = previousBehavior;
+};
+
 const configureApkDownload = async () => {
   try {
     const response = await fetch("./apk-manifest.json", { cache: "no-store" });
@@ -96,7 +103,6 @@ if (viewer && viewerImage && viewerStage && guideLinks.length) {
         zoom,
         offsetX,
         offsetY,
-        scrollY: window.scrollY,
       }));
     } catch {
     }
@@ -179,7 +185,6 @@ if (viewer && viewerImage && viewerStage && guideLinks.length) {
     persistViewerState();
   });
 
-  window.addEventListener("scroll", scheduleViewerStateSave, { passive: true });
   window.addEventListener("pagehide", persistViewerState);
 
   viewer.addEventListener("keydown", (event) => {
@@ -262,9 +267,14 @@ if (viewer && viewerImage && viewerStage && guideLinks.length) {
   } catch {
   }
 
+  const navigationEntry = performance.getEntriesByType("navigation")[0];
+  if (navigationEntry?.type === "reload") {
+    history.scrollRestoration = "manual";
+    scrollToTopImmediately();
+  }
+
   if (savedViewerState) {
     requestAnimationFrame(() => {
-      if (Number.isFinite(savedViewerState.scrollY)) window.scrollTo(0, savedViewerState.scrollY);
       if (!savedViewerState.open || !Number.isInteger(savedViewerState.index)) return;
 
       showImage(savedViewerState.index);
@@ -276,6 +286,7 @@ if (viewer && viewerImage && viewerStage && guideLinks.length) {
       updateTransform();
       persistViewerState();
       viewerClose.focus({ preventScroll: true });
+      if (navigationEntry?.type === "reload") scrollToTopImmediately();
     });
   }
 }
