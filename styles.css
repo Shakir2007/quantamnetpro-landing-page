@@ -388,3 +388,153 @@ body.viewer-open { overflow: hidden; }
   .phone-stage { left: 0; transform: scale(.82); }
   .hero { min-height: 930px; }
 }
+
+.phone-stage { transform: none; }
+.hero-visual {
+  width: min(100%, 480px);
+  height: 630px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  perspective: 1100px;
+}
+.hero-visual::before,
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-visual::before {
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(47, 204, 239, .13);
+  box-shadow: inset 0 0 70px rgba(34, 190, 226, .035), 0 0 70px rgba(109, 81, 227, .07);
+  animation: orbit-breathe 7s ease-in-out infinite;
+}
+.hero-visual::after {
+  width: 350px;
+  height: 350px;
+  border: 1px dashed rgba(160, 111, 240, .24);
+  animation: orbit-spin 44s linear infinite;
+}
+.visual-orbit {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.visual-orbit-one {
+  width: 500px;
+  height: 180px;
+  border: 1px solid rgba(63, 206, 233, .12);
+  transform: rotate(-24deg);
+  animation: orbit-breathe 8s ease-in-out -2s infinite;
+}
+.visual-orbit-two {
+  width: 390px;
+  height: 130px;
+  border: 1px solid rgba(179, 105, 246, .11);
+  transform: rotate(36deg);
+  animation: orbit-breathe 9s ease-in-out -4s infinite;
+}
+.preview-shell {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid rgba(101, 218, 241, .48);
+  border-radius: 13px;
+  background: #090c14;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .62), 0 0 0 5px rgba(38, 190, 226, .045), 0 0 54px rgba(34, 179, 219, .2);
+  transform: rotateY(-7deg) rotateX(2deg);
+  transform-style: preserve-3d;
+  animation: preview-hover 7s ease-in-out infinite;
+}
+.hero-preview {
+  display: block;
+  width: auto;
+  height: min(610px, calc(100vh - 110px));
+  max-width: 100%;
+  object-fit: contain;
+}
+.preview-scan {
+  position: absolute;
+  z-index: 2;
+  inset: -35% 0 auto;
+  height: 22%;
+  background: linear-gradient(180deg, transparent, rgba(47, 222, 243, .08) 45%, rgba(128, 104, 255, .13), transparent);
+  filter: blur(7px);
+  pointer-events: none;
+  animation: scan-sweep 6.5s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+.visual-chip {
+  min-width: 158px;
+  position: absolute;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid rgba(97, 190, 226, .27);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgba(17, 29, 45, .94), rgba(9, 15, 25, .92));
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .4), inset 0 1px rgba(255, 255, 255, .045);
+  backdrop-filter: blur(12px);
+  animation: chip-drift 5s ease-in-out infinite;
+}
+.visual-chip-ready { top: 94px; left: 0; }
+.visual-chip-ping { right: -2px; bottom: 102px; animation-delay: -2.5s; }
+.visual-chip > span:last-child { display: flex; flex-direction: column; gap: 4px; }
+.visual-chip small { color: #8195ad; font-family: "Orbitron", sans-serif; font-size: 7px; letter-spacing: .04em; }
+.visual-chip strong { color: #e7f5ff; font-family: "Orbitron", sans-serif; font-size: 8px; letter-spacing: .02em; }
+.visual-chip-dot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: #39e5bc; box-shadow: 0 0 12px rgba(57, 229, 188, .85); animation: status-pulse 2s ease-out infinite; }
+.visual-chip-signal { width: 27px; height: 27px; display: grid; flex: 0 0 27px; place-items: center; border: 1px solid rgba(39, 219, 239, .32); border-radius: 50%; color: #52e4f2; background: rgba(15, 105, 129, .23); }
+.visual-particle { width: 5px; height: 5px; position: absolute; border-radius: 50%; background: #4be6ee; box-shadow: 0 0 14px 3px rgba(50, 210, 242, .52); animation: particle-blink 3.4s ease-in-out infinite; }
+.visual-particle-one { top: 174px; right: 56px; }
+.visual-particle-two { bottom: 155px; left: 52px; width: 4px; height: 4px; animation-delay: -1.2s; }
+.visual-particle-three { top: 50%; left: 18px; width: 3px; height: 3px; animation-delay: -2.2s; }
+
+@keyframes preview-hover {
+  0%, 100% { transform: translateY(0) rotateY(-7deg) rotateX(2deg); }
+  50% { transform: translateY(-10px) rotateY(-4deg) rotateX(1deg); }
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-breathe { 0%, 100% { opacity: .48; scale: .96; } 50% { opacity: 1; scale: 1.035; } }
+@keyframes scan-sweep { 0%, 12% { transform: translateY(0); opacity: 0; } 24% { opacity: 1; } 72% { opacity: .8; } 88%, 100% { transform: translateY(720px); opacity: 0; } }
+@keyframes chip-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes status-pulse { 0%, 100% { box-shadow: 0 0 7px rgba(57, 229, 188, .6); } 50% { box-shadow: 0 0 17px rgba(57, 229, 188, .95); } }
+@keyframes particle-blink { 0%, 100% { opacity: .25; scale: .65; } 50% { opacity: 1; scale: 1.25; } }
+
+@media (max-width: 760px) {
+  .phone-stage { width: 100%; height: auto; left: auto; margin-top: 24px; overflow: visible; }
+  .hero-visual { width: 100%; height: auto; min-height: min(710px, calc(100vw * 2.2)); }
+  .hero-visual::before { width: min(440px, 112vw); height: min(440px, 112vw); }
+  .hero-visual::after { width: min(350px, 90vw); height: min(350px, 90vw); }
+  .visual-orbit-one { width: min(500px, 125vw); }
+  .visual-orbit-two { width: min(390px, 100vw); }
+  .hero-preview { width: min(100%, 320px); height: auto; max-height: 680px; }
+  .visual-chip-ready { top: 7%; left: 0; }
+  .visual-chip-ping { right: 0; bottom: 7%; }
+  .preview-shell { max-width: 100%; }
+}
+
+@media (max-width: 390px) {
+  .phone-stage { width: 100%; left: auto; transform: none; }
+  .visual-chip { min-width: 138px; gap: 8px; padding: 9px 10px; }
+  .visual-chip small { font-size: 6px; }
+  .visual-chip strong { font-size: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual::before,
+  .hero-visual::after,
+  .visual-orbit,
+  .preview-shell,
+  .preview-scan,
+  .visual-chip,
+  .visual-chip-dot,
+  .visual-particle { animation: none; }
+  .preview-scan { display: none; }
+}

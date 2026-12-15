@@ -45,7 +45,7 @@ jobs:
               shutil.rmtree(output)
           output.mkdir()
 
-          for name in ("index.html", "styles.css", "script.js"):
+          for name in ("index.html", "styles.css", "script.js", "robots.txt", "sitemap.xml", "CNAME"):
               shutil.copy2(root / name, output / name)
           shutil.copytree(root / "assets", output / "assets")
           shutil.copy2(apks[0], output / apks[0].name)
