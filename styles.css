@@ -484,8 +484,8 @@ body.viewer-open { overflow: hidden; }
   backdrop-filter: blur(12px);
   animation: chip-drift 5s ease-in-out infinite;
 }
-.visual-chip-ready { top: 94px; left: 0; }
-.visual-chip-ping { right: -2px; bottom: 102px; animation-delay: -2.5s; }
+.visual-chip-ready { top: 94px; left: -64px; }
+.visual-chip-ping { right: -64px; bottom: 102px; animation-delay: -2.5s; }
 .visual-chip > span:last-child { display: flex; flex-direction: column; gap: 4px; }
 .visual-chip small { color: #8195ad; font-family: "Orbitron", sans-serif; font-size: 7px; letter-spacing: .04em; }
 .visual-chip strong { color: #e7f5ff; font-family: "Orbitron", sans-serif; font-size: 8px; letter-spacing: .02em; }
@@ -509,14 +509,14 @@ body.viewer-open { overflow: hidden; }
 
 @media (max-width: 760px) {
   .phone-stage { width: 100%; height: auto; left: auto; margin-top: 24px; overflow: visible; }
-  .hero-visual { width: 100%; height: auto; min-height: min(710px, calc(100vw * 2.2)); }
+  .hero-visual { width: 100%; height: auto; min-height: 0; padding: 62px 0; }
   .hero-visual::before { width: min(440px, 112vw); height: min(440px, 112vw); }
   .hero-visual::after { width: min(350px, 90vw); height: min(350px, 90vw); }
   .visual-orbit-one { width: min(500px, 125vw); }
   .visual-orbit-two { width: min(390px, 100vw); }
-  .hero-preview { width: min(100%, 320px); height: auto; max-height: 680px; }
-  .visual-chip-ready { top: 7%; left: 0; }
-  .visual-chip-ping { right: 0; bottom: 7%; }
+  .hero-preview { width: min(74vw, 260px); height: auto; max-height: 620px; }
+  .visual-chip-ready { top: 4px; left: 4px; }
+  .visual-chip-ping { right: 4px; bottom: 4px; }
   .preview-shell { max-width: 100%; }
 }
 
